@@ -1,0 +1,7 @@
+.venv/
+.faiss_cache/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.Rhistory
