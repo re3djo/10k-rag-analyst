@@ -17,6 +17,23 @@ The key is never stored in code or on disk. The first run embeds the three
 filings from `PDFs/` (a few minutes); afterwards the index loads from
 `.faiss_cache/` instantly.
 
+## Example queries
+
+The bot is built for factual, multi-company questions over the three filings.
+Some that exercise its retrieval and trap-handling:
+
+- "What was each company's capital expenditure in its most recent fiscal year?"
+  (tests the per-company line-item vocabulary and fiscal-year mismatch)
+- "Rank the three by R&D spending."
+  (surfaces the caveat that Amazon has no separate R&D line)
+- "What were Microsoft's segment revenues in the FY2025 10-K?"
+  (returns recast figures, flagged as recast)
+- "Compare Alphabet's and Microsoft's most recent net income."
+  (prompts the operating-income caveat on Alphabet's equity gains)
+
+Each answer shows the verbatim line item, the fiscal year and page, the
+arithmetic, and any applicable caveat.
+
 ## Architecture
 
 | Layer | Choice | Why |
